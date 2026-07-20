@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book by Text — Mowday</title>
+<style>
+  :root { --bg:#fbfaf4; --ink:#1e2b17; --muted:#4c5a41; --green:#3f7a3a; --line:#e4e2d4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; }
+  .wrap { max-width:640px; margin:0 auto; padding:48px 24px 96px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:32px; }
+  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:20px; text-decoration:none; color:var(--ink); }
+  .dot { width:22px; height:22px; border-radius:6px; background:var(--green); display:inline-block; }
+  h1 { font-size:30px; line-height:1.2; margin:24px 0 12px; }
+  p, li { color:var(--ink); }
+  .lead { font-size:18px; color:var(--muted); }
+  .cta { background:#fff; border:1px solid var(--line); border-left:4px solid var(--green);
+    border-radius:14px; padding:24px; margin:28px 0; text-align:center; }
+  .cta .num { font-size:30px; font-weight:700; letter-spacing:0.5px; margin:6px 0; }
+  .cta .num a { color:var(--green); text-decoration:none; }
+  .steps { padding-left:20px; }
+  .steps li { margin:6px 0; }
+  .fine { font-size:14px; color:var(--muted); background:#fff; border:1px solid var(--line);
+    border-radius:10px; padding:16px 18px; margin:24px 0; }
+  .fine strong { color:var(--ink); }
+  a { color:var(--green); }
+  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span class="dot"></span> Mowday</a>
+  </header>
+
+  <h1>Book lawn service by text</h1>
+  <p class="lead">No app to download, no phone call to make. Just text us and we'll get you
+  booked.</p>
+
+  <div class="cta">
+    <div>Text</div>
+    <div class="num"><a href="sms:+14058778102">(405) 877-8102</a></div>
+    <div>to book your lawn service</div>
+  </div>
+
+  <p>Here's how it works after you text:</p>
+  <ol class="steps">
+    <li>We reply and ask your name.</li>
+    <li>We ask your service address and what you need (mowing, edging, one-time or recurring).</li>
+    <li>We confirm the details and book you in.</li>
+    <li>We text you a reminder before each visit.</li>
+  </ol>
+
+  <div class="fine">
+    <p style="margin-top:0">By texting <strong>(405) 877-8102</strong>, you agree to receive
+    booking and service-related text messages from Mowday. This is how you opt in — we only
+    message you after you text us first, and we never add numbers from any purchased or
+    third-party list.</p>
+    <p><strong>Message frequency varies.</strong> <strong>Message and data rates may apply.</strong>
+    Reply <strong>STOP</strong> at any time to opt out, or <strong>HELP</strong> for help.</p>
+    <p style="margin-bottom:0">See our <a href="./privacy.html">Privacy Policy</a> and
+    <a href="./terms.html">Terms &amp; Conditions</a>. We do not share your mobile information with
+    third parties or affiliates for marketing purposes.</p>
+  </div>
+
+  <footer>
+    &copy; 2026 Mowday · <a href="./privacy.html">Privacy Policy</a> ·
+    <a href="./terms.html">Terms &amp; Conditions</a> · <a href="./">Home</a>
+  </footer>
+</div>
+</body>
+</html>
