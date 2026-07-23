@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Serve React locally instead of unpkg (support.js checks window.__resources).
+window.__resources = {
+  "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react.production.min.js",
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js"
+};
+</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -47,6 +54,7 @@ a{color:#3f8a2f;text-decoration:none}a:hover{color:#2d5a27}
     <a href="#how" style="color:inherit">How it works</a>
     <a href="#features" style="color:inherit">Features</a>
     <a href="#founding" style="color:inherit">Founding crews</a>
+    <a href="./book.html" style="color:inherit">Book by text</a>
   </div>
   <a href="#founding" style="background:#3f8a2f;color:#fbfaf4;border-radius:999px;padding:12px 22px;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(63,138,47,0.25)">Become a founding crew</a>
 </div>
@@ -297,7 +305,7 @@ a{color:#3f8a2f;text-decoration:none}a:hover{color:#2d5a27}
     </div>
     <div style="flex:0 0 380px;height:660px;position:relative">
       <div style="position:absolute;top:6px;left:26px;width:402px;transform:scale(0.8);transform-origin:top left;filter:drop-shadow(0 30px 50px rgba(30,43,23,0.28))">
-        <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+        <x-import component-from-global-scope="IOSDevice" from="./ios-frame.js" hint-size="402px,874px">
           <div style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding-top:62px">
             <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 10px;border-bottom:0.5px solid rgba(0,0,0,0.1)">
               <div style="width:42px;height:42px;border-radius:50%;background:#3f8a2f;color:#fbfaf4;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;font-family:-apple-system,system-ui,sans-serif">H</div>
@@ -411,7 +419,7 @@ a{color:#3f8a2f;text-decoration:none}a:hover{color:#2d5a27}
     <p style="font-size:15.5px;line-height:1.6;color:rgba(30,43,23,0.6);max-width:52ch;margin:14px auto 0;text-wrap:pretty">The owner dashboard: today's route in drive order, who's paid, and what the new customer texted in overnight.</p>
   </div>
   <div style="margin-top:44px;display:flex;justify-content:center">
-    <x-import component-from-global-scope="ChromeWindow" from="./browser-window.jsx" width="{{ 1140 }}" url="app.mowday.com/today" hint-size="1140px,640px">
+    <x-import component-from-global-scope="ChromeWindow" from="./browser-window.js" width="{{ 1140 }}" url="app.mowday.com/today" hint-size="1140px,640px">
       <div style="display:flex;height:580px;background:#f6f5ee;font-family:Archivo,system-ui,sans-serif">
         <div style="width:210px;background:#1e2b17;color:rgba(251,250,244,0.85);display:flex;flex-direction:column;padding:20px 14px;box-sizing:border-box;flex-shrink:0">
           <div style="display:flex;align-items:center;gap:9px;padding:0 8px 18px">
@@ -523,7 +531,32 @@ a{color:#3f8a2f;text-decoration:none}a:hover{color:#2d5a27}
     <div style="width:2.5px;height:6px;border-radius:2px;background:#fbfaf4"></div>
   </div>
   <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;color:#1e2b17">Mowday</div>
-  <div style="margin-left:auto;font-size:12.5px;color:rgba(30,43,23,0.5)">© 2026 Mowday · Built for the crews who build the yards</div>
+  <div style="margin-left:auto;display:flex;gap:22px;font-size:12.5px;font-weight:500">
+    <a href="./book.html" style="color:#3f8a2f">Book by text</a>
+    <a href="./privacy.html" style="color:rgba(30,43,23,0.6)">Privacy Policy</a>
+    <a href="./terms.html" style="color:rgba(30,43,23,0.6)">Terms &amp; Conditions</a>
+    <a href="mailto:mowdayonline@gmail.com" style="color:rgba(30,43,23,0.6)">Contact</a>
+  </div>
+</div>
+
+<div style="padding:0 48px 40px;max-width:1440px;margin:0 auto;box-sizing:border-box;font-size:12.5px;line-height:1.75;color:rgba(30,43,23,0.55)">
+  <p style="margin:0 0 9px;max-width:960px">
+    <strong style="color:rgba(30,43,23,0.8)">SMS program:</strong> Customers opt in by texting
+    <a href="tel:+14058778102" style="color:#3f8a2f;font-weight:600">(405) 877-8102</a> to book lawn service —
+    we only send messages to people who text us first. Messages are booking confirmations, scheduling updates,
+    and visit reminders. Message frequency varies.
+    <strong style="color:rgba(30,43,23,0.8)">Message and data rates may apply.</strong>
+    Reply <strong style="color:rgba(30,43,23,0.8)">STOP</strong> at any time to opt out, or
+    <strong style="color:rgba(30,43,23,0.8)">HELP</strong> for help.
+    See <a href="./book.html" style="color:#3f8a2f">how booking by text works</a>,
+    our <a href="./privacy.html" style="color:#3f8a2f">Privacy Policy</a>, and
+    <a href="./terms.html" style="color:#3f8a2f">Terms &amp; Conditions</a>.
+  </p>
+  <p style="margin:0 0 9px;max-width:960px">
+    We do not share your mobile information with third parties or affiliates for marketing purposes.
+    Carriers are not liable for delayed or undelivered messages.
+  </p>
+  <p style="margin:0">© 2026 Mowday · Norman, OK · Built for the crews who build the yards</p>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;smsSpeed&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 850, &quot;min&quot;: 400, &quot;max&quot;: 1600, &quot;step&quot;: 50, &quot;unit&quot;: &quot;ms&quot;, &quot;section&quot;: &quot;Hero demo&quot;, &quot;tsType&quot;: &quot;number&quot;}}">
@@ -744,5 +777,6 @@ class Component extends DCLogic {
   }
 }
 </script>
+
 </body>
 </html>
