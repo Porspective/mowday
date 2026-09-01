@@ -41,15 +41,18 @@ a{color:#3f8a2f;text-decoration:none}a:hover{color:#2d5a27}
 @keyframes rf4{0%,79%{opacity:0;transform:translateY(12px)}83%,92%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 @media (max-width:760px){
-  #nav-bar{padding:16px 20px}
-  #nav-links{display:none}
-  #hero-row{flex-direction:column;padding:32px 20px 0;gap:32px}
+  /* every target below carries a conflicting inline style, so each rule needs
+     !important to win the cascade — ponytail: blanket !important block here
+     instead of stripping inline styles from a 900-line generated file */
+  #nav-bar{padding:16px 20px !important}
+  #nav-links{display:none !important}
+  #hero-row{flex-direction:column !important;padding:32px 20px 0 !important;gap:32px !important}
   #hero-row h1{font-size:40px !important}
-  #hero-visual{flex:0 0 auto;width:100%;max-width:340px;height:520px;margin:0 auto}
-  #how-grid{grid-template-columns:1fr}
-  #features-visual{flex:0 0 auto;width:100%;max-width:100%;transform:scale(0.66);transform-origin:top center;margin:-110px 0}
-  #pricing-grid{grid-template-columns:1fr}
-  #founding-visual{flex:0 0 auto;width:100%}
+  #hero-visual{flex:0 0 auto !important;width:100% !important;max-width:340px !important;height:520px !important;margin:0 auto !important}
+  #how-grid{grid-template-columns:1fr !important}
+  #features-visual{flex:0 0 auto !important;width:100% !important;max-width:100% !important;transform:scale(0.66) !important;transform-origin:top center !important;margin:-110px 0 !important}
+  #pricing-grid{grid-template-columns:1fr !important}
+  #founding-visual{flex:0 0 auto !important;width:100% !important}
   div[id="how"],div[id="features"],div[id="pricing"],div[id="founding"]{padding-left:20px !important;padding-right:20px !important}
 }
 </style>
