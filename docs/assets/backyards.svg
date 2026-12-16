@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="150" viewBox="0 0 1000 150">
+  <defs>
+    <g id="oak">
+      <path fill="#bdd399" d="M-23 64a23 23 0 0 1-9-43 32 32 0 0 1 63 6 20 20 0 0 1-7 39Z"/>
+      <path fill="#d2e1ac" d="M-27 57c-18-3-18-26-4-31q6-31 35-28 32 7 12 43-20 22-43 16"/>
+      <path d="M0 105V29M0 69l20-22M0 52l-14-15" fill="none" stroke="#96ae70" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="house">
+      <path d="M0 89V19l26-18 25 18V89" fill="#f6efda"/>
+      <path d="M51 18h63v71H51" fill="#eae2ca"/>
+      <path d="M2 19 27 2h62l29 19H51L26 5Z" fill="#ccc6b0"/>
+      <path d="M76 10V0h9v10" fill="#c9b4a1"/>
+      <path d="M-3 21 26 2l28 19" fill="none" stroke="#c0b9a5" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M15 37h9v11h-9zm14 0h9v11h-9zm34-2h9v14h-9zm13 0h9v14h-9zm16 0h9v14h-9z" fill="#b4c6b8"/>
+    </g>
+    <pattern id="fence" width="22" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 27h22M0 49h22" stroke="#d9d6bc" stroke-width="7"/>
+      <path d="M3 60V19l8-7 8 7v41" fill="#f6f1df"/>
+      <path d="M17 18v42" stroke="#e5e1c9" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <circle cx="713" cy="74" r="41" fill="#f9da8f"/>
+  <path d="M310 43q0-12 17-11 11-30 38-8 15-8 21 8 20-3 22 11Zm495 16q2-11 15-9 15-25 35-4 14-6 21 13Z" fill="#eeeedd"/>
+  <path d="M0 95Q120 47 310 77T633 83T1000 95V150H0Z" fill="#e0e9c9"/>
+  <use xlink:href="#house" x="118" y="49"/><use xlink:href="#house" transform="translate(650 79) scale(-.7 .7)"/>
+  <use xlink:href="#house" x="816" y="62"/>
+  <use xlink:href="#oak" transform="translate(248 43) scale(.85)"/>
+  <use xlink:href="#oak" transform="translate(533 70) scale(.6)"/>
+  <use xlink:href="#oak" transform="translate(826 60) scale(.76)"/>
+  <path d="M0 101Q56 79 137 107T317 100T520 92T731 91T1000 101V150H0Z" fill="#c6dc9e"/>
+  <use xlink:href="#oak" x="83" y="27"/>
+  <use xlink:href="#oak" transform="translate(458 50) scale(.86)"/>
+  <use xlink:href="#oak" x="952" y="24"/>
+  <path fill="url(#fence)" d="M0 63h1000v87H0z"/>
+  <path fill="#a9c87d" d="M0 133v-18q19-19 35 2 9-8 20 1 15-39 47-6 28-25 42 12h182q4-18 20-9 29-33 42 4 18-15 32 0 41-53 62 1 13-8 22 3h236q7-21 23-15 16-37 47-9 29-7 33 21h91q3-25 29-12 15-22 37 7v35H0Z"/>
+</svg>

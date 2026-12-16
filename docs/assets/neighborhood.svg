@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1200" viewBox="0 0 1440 1200" preserveAspectRatio="none">
+<defs>
+ <pattern id="mow" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+  <rect width="8" height="16" fill="#fff" opacity=".16"/>
+ </pattern>
+ <pattern id="roof" width="8" height="5" patternUnits="userSpaceOnUse">
+  <path d="M0 0h8M4 0v5" fill="none" stroke="#55452a" opacity=".1"/>
+ </pattern>
+ <g id="elm">
+  <ellipse cx="5" cy="7" rx="14" ry="12" fill="#537335" opacity=".21"/>
+  <path d="M0-13Q9-15 11-7Q18-2 13 5Q11 14 4 13Q-4 18-9 11Q-16 9-14 0Q-15-9-7-10Q-4-15 0-13" fill="#729b49"/>
+  <circle cx="-2" cy="-2" r="12" fill="#94b85c"/><circle cx="-5" cy="-5" r="8" fill="#b0cc74"/>
+  <path d="M-9-6l2-2M-4-9h1M3-5l1 1" stroke="#d2e59a" stroke-linecap="round" stroke-width="2"/>
+ </g>
+ <g id="tree">
+  <circle r="13" cx="5" cy="7" fill="#537335" opacity=".19"/>
+  <circle r="13" fill="#508851"/><circle r="11" cx="-2" cy="-2" fill="#6ba462"/>
+  <circle r="7" cx="-4" cy="-5" fill="#90bc70"/><circle r="2" cx="-6" cy="-6" fill="#bcda89"/>
+ </g>
+ <g id="house">
+  <path d="M-20 12v38h14V12M9 8v31h-22" fill="none" stroke="#f1ecdb" stroke-width="5"/>
+  <path d="M-20 12v37" stroke="#eee9d8" stroke-width="18"/>
+  <rect x="-25" y="-12" width="63" height="45" rx="4" fill="#536130" opacity=".17"/>
+  <rect x="-30" y="-17" width="60" height="42" rx="2" fill="#fff9eb"/>
+  <path d="M-32-21H32V20H-32Z" fill="currentColor" stroke="#fff8e6" stroke-width="2"/>
+  <path d="M-32-21H32L13-2H-13Z" fill="#fffcdf" opacity=".44"/>
+  <path d="M32-21V20L13-2Z" fill="#5d412d" opacity=".22"/>
+  <path d="M-32-21V20L-13-2Z" fill="#fffbef" opacity=".26"/>
+  <path d="M-32-21H32V20H-32Z" fill="url(#roof)"/>
+  <path d="M-32 20L-13-2H13L32 20M-13-2l-19-19M13-2l19-19" fill="none" stroke="#fffaea" opacity=".66"/>
+  <rect x="-16" y="-14" width="8" height="7" rx="1" stroke="#fff4e3" stroke-width="2" fill="#957d63"/>
+  <path d="M-2 25h23V8L9 0-2 8Z" fill="currentColor" stroke="#fff4e3" stroke-width="2"/>
+  <path d="M9 1v23H-1V9Z" fill="#fff4d9" opacity=".4"/>
+  <path d="M-3 29H18M24 0h6" stroke="#688f48" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g id="block">
+  <rect width="210" height="170" x="15" y="15" rx="17" fill="currentColor" stroke="#dedecd" stroke-width="10"/>
+  <rect width="210" height="170" x="15" y="15" rx="17" fill="url(#mow)" stroke="#fffdf4" stroke-width="5"/>
+  <path d="M18 101H222M120 18V182" stroke="#fbf9dd" stroke-width="2" opacity=".8"/>
+ </g>
+ <g id="a">
+  <use xlink:href="#block" color="#c1dd96"/>
+  <use xlink:href="#house" color="#c5a483" transform="translate(69 57) rotate(180)"/>
+  <use xlink:href="#house" color="#a0ad9d" transform="translate(169 60) rotate(180) scale(.9)"/>
+  <use xlink:href="#house" color="#b3a18d" transform="translate(71 144) scale(.86)"/>
+  <use xlink:href="#house" color="#d99361" transform="translate(171 144)"/>
+  <use xlink:href="#elm" x="27" y="79"/><use xlink:href="#tree" x="108" y="39"/>
+  <use xlink:href="#elm" x="211" y="30"/><use xlink:href="#tree" x="214" y="74"/>
+  <use xlink:href="#elm" x="201" y="91"/><use xlink:href="#elm" x="128" y="161"/>
+  <use xlink:href="#tree" x="103" y="119"/><use xlink:href="#elm" x="25" y="150"/>
+  <use xlink:href="#tree" x="38" y="167"/><use xlink:href="#tree" x="208" y="169"/>
+  <path d="M26 97h48m56 8v22" stroke="#90b661" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g id="b">
+  <use xlink:href="#block" color="#d6e5ad"/>
+  <use xlink:href="#house" color="#da9268" transform="translate(63 62) rotate(90)"/>
+  <use xlink:href="#house" color="#b8aca1" transform="translate(170 61) rotate(180)"/>
+  <use xlink:href="#house" color="#909e93" transform="translate(172 144) scale(.87)"/>
+  <use xlink:href="#house" color="#ccb58b" transform="translate(54 146) scale(.88)"/>
+  <path d="M22 98H104V35M219 97h-88" stroke="#a7c57d" stroke-width="7" stroke-linejoin="round" fill="none"/>
+  <rect x="93" y="118" width="18" height="39" rx="9" fill="#81cccb" stroke="#fff" stroke-width="4"/>
+  <use xlink:href="#tree" x="24" y="29"/><use xlink:href="#elm" x="97" y="28"/>
+  <use xlink:href="#elm" x="33" y="105"/><use xlink:href="#tree" x="124" y="95"/>
+  <use xlink:href="#tree" x="204" y="116"/><use xlink:href="#elm" x="216" y="133"/>
+  <use xlink:href="#elm" x="212" y="55"/><use xlink:href="#tree" x="188" y="170"/>
+  <use xlink:href="#elm" x="75" y="172"/><use xlink:href="#tree" x="98" y="166"/>
+ </g>
+ <g id="park">
+  <use xlink:href="#block" color="#b7d892"/>
+  <path d="M120 16C119 143 23 31 23 111S165 132 165 183M18 98H220" fill="none" stroke="#f7f4d9" stroke-width="8"/>
+  <path d="M153 33c67-26 84 52 31 49s-63-35-31-49Z" fill="#92ccbf" stroke="#deebae" stroke-width="5"/>
+  <use xlink:href="#elm" x="55" y="37"/><use xlink:href="#tree" x="73" y="50"/>
+  <use xlink:href="#elm" x="88" y="31"/><use xlink:href="#tree" x="101" y="62"/>
+  <use xlink:href="#tree" x="128" y="31"/><use xlink:href="#elm" x="189" y="85"/>
+  <use xlink:href="#tree" x="201" y="28"/><use xlink:href="#elm" x="205" y="124"/>
+  <use xlink:href="#tree" x="189" y="154"/><use xlink:href="#elm" x="140" y="126"/>
+  <use xlink:href="#elm" x="73" y="163"/><use xlink:href="#tree" x="35" y="123"/>
+ </g>
+ <pattern id="town" patternUnits="userSpaceOnUse" width="720" height="600" x="0" y="100">
+   <rect width="720" height="600" fill="#ece9db"/>
+   <use xlink:href="#a"/><use xlink:href="#b" x="240"/><use xlink:href="#a" x="480"/>
+   <use xlink:href="#b" y="200"/><use xlink:href="#park" x="240" y="200"/><use xlink:href="#b" x="480" y="200"/>
+   <use xlink:href="#a" y="400"/><use xlink:href="#b" x="240" y="400"/><use xlink:href="#park" x="480" y="400"/>
+ </pattern>
+</defs>
+<rect width="1440" height="1200" fill="url(#town)"/>
+</svg>

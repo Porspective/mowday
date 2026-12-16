@@ -1,38 +1,8 @@
 # Mowday landing page — deploy
 
-This `dist/` folder is a complete static site. Contents:
-- `index.html` — the landing page (Claude-design build)
-- `support.js`, `ios-frame.jsx`, `browser-window.jsx` — the runtime + components it loads
+The static site lives in `docs/`. No build step is needed. Serve the site from the repository root with `python3 -m http.server 4783 --bind 127.0.0.1 --directory docs`.
 
-The founding-crew form writes straight to Supabase table `public.waitlist`
-(project `lavkumeqpqhwnmhlcmyx`) using the public publishable key. Anonymous
-inserts only — the list is not publicly readable.
-
-## Deploy (pick one — all need YOUR login, ~2 min)
-
-**A. Netlify Drop (fastest, no CLI):**
-1. Go to https://app.netlify.com/drop
-2. Drag this entire `dist` folder onto the page. Done — you get a live URL.
-
-**B. Vercel CLI:**
-```
-cd ~/Downloads/Mowday/dist
-npx vercel deploy --prod
-```
-(First run asks you to log in + confirm the project.)
-
-**C. Cloudflare Pages:**
-```
-cd ~/Downloads/Mowday/dist
-npx wrangler pages deploy .
-```
-
-## See who signed up
-Supabase → project twillow → Table editor → `waitlist`. Columns: company,
-contact (email or cell), source, user_agent, created_at.
-
-## Note / optional hardening
-The page loads React + Babel from unpkg.com at runtime and transpiles the
-components in-browser. It works, but adds ~3MB and a CDN dependency on first
-load. If you want a faster/self-contained build later, that's a separate pass
-(pre-bundle React + pre-transpile the JSX, drop the unpkg dependency).
+- Keep the four HTML pages, `style.css`, `site.js`, and `assets/` together. Asset paths are relative so the site works under `/mowday/`.
+- The phone conversation, route changes and crew price calculator run locally. They do not create bookings or send texts.
+- Early access requests go to the email address shown on the site. The visitor sends the request from their own mail app. The site does not store contact details.
+- GitHub Pages serves the site at https://porspective.github.io/mowday/. After deploying, verify the home, booking, privacy and terms pages, the route demo and the email link.
