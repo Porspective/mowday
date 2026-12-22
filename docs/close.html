@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing the books on 30 jobs | Mowday</title><meta name="description" content="Try a duplicate receipt, inspect the bank reconciliation and download a working Excel workbook with 30 sample landscaping jobs.">
+<meta property="og:title" content="Closing the books on 30 jobs | Mowday"><meta property="og:description" content="Try a duplicate receipt, inspect the bank reconciliation and download a working Excel workbook with 30 sample landscaping jobs."><meta property="og:image" content="https://porspective.github.io/mowday/close/cover.png">
+<link rel="icon" href="assets/mowday.svg"><link rel="stylesheet" href="demo.css"></head>
+<body><header><a class="brand" href="https://porspective.github.io/mowday/"><img alt="" src="assets/mowday.svg">Mowday</a>
+<nav aria-label="Mowday demos"><a href="close.html" aria-current="page">Month-end</a><a href="replay.html" >Rain delay</a></nav></header>
+<main><section class="hero"><div class="lead"><span class="tag">Excel &amp; bookkeeping &nbsp; / &nbsp; Demo 01</span>
+<h1>One payment.<br><em>Two receipts.</em></h1>
+<p>A $140 cleanup payment came through twice. See what happens to the books if you count it twice, then open the workbook to see how I caught it.</p>
+<div class="links"><a class="primary" href="close/Mowday.xlsx" download>Download Excel <span>↓</span></a><a href="close/June-close.pdf">One-page summary</a></div><span class="hint">30 fictional jobs for June 2026. Use Excel with XLOOKUP.</span></div>
+<div id="receipt"><section class="paper" aria-label="Reconciliation example">
+<small>June 30, 2026 &nbsp; / &nbsp; Cash ledger</small><h3>Month-end close</h3>
+<div class="row"><span>Opening cash</span><b>$1,250.00</b></div>
+<div class="row"><span>Payments</span><b id="total">$2,415.00</b></div>
+<div class="row"><span>Expenses</span><b>($385.98)</b></div>
+<div class="row due"><span>Closing cash</span><b id="cash">$3,279.02</b></div>
+<div class="row"><span>Adjusted bank</span><b>$3,279.02</b></div>
+<button id="toggle" type="button">Count the duplicate</button>
+<div class="row" id="result" role="status"><span id="outcome">Books match</span><b id="diff">$0.00 difference</b></div>
+</section></div></section>
+<section class="facts">
+<article><small>01 &nbsp; / &nbsp; Receipt P-107</small><h3>Where the extra $140 went</h3><p>The Receipts sheet matches each payment to its invoice with XLOOKUP. A repeated payment ID stays visible and contributes $0 to cash.</p></article>
+<article><small>02 &nbsp; / &nbsp; Open invoices</small><h3>$115 still owed</h3><p>The hedge trim on MW-018 has $55 left to pay. The $60 mowing job on MW-025 is unpaid. The Services PivotTable groups the balances by job type.</p></article>
+<article><small>03 &nbsp; / &nbsp; Bank statement</small><h3>Two timing differences</h3><p>Add a $90 deposit in transit to the $3,213.52 statement balance. Subtract the $24.50 check that hasn’t cleared. That leaves $3,279.02.</p></article>
+</section>
+<section class="more"><details><summary>See the reconciliation in the workbook</summary><img src="close/reconciliation.png" alt="June close showing $2,530 billed, $2,415 posted and a zero bank difference."></details>
+<details><summary>Try a change in Excel</summary><p>On Receipts, change E24 from $35 to $34. The bank difference on Close should become negative $1 and the outstanding balance should rise to $116. Undo the change and refresh the Services PivotTable. The example above leaves your download untouched.</p></details>
+<div class="links"><a href="replay.html">See how the hedge trim moved to Saturday →</a></div></section></main>
+<footer><span>Porter Robertson &nbsp; / &nbsp; Fictional Mowday records</span><a href="https://porspective.github.io/Porspective/">More projects ↗</a></footer>
+<script>const get=id=>document.getElementById(id)
+let duplicate=false
+const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+get('toggle').onclick=()=>{
+ duplicate=!duplicate
+ const posted=241500+(duplicate?14000:0),close=125000+posted-38598
+ get('total').textContent=money(posted)
+ get('cash').textContent=money(close)
+ get('toggle').textContent=duplicate?'Exclude the duplicate':'Count the duplicate'
+ get('result').classList.toggle('mismatch',duplicate)
+ get('outcome').textContent=duplicate?'Cash overstated':'Books match'
+ get('diff').textContent=money(close-327902)+' difference'
+}</script></body></html>

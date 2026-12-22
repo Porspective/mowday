@@ -1,0 +1,4 @@
+# Example only. Run from a dedicated account with Node 24+ on PATH.
+# Replace /opt/mowday with the demo directory and seed demo.db first.
+# Local time, daily at 06:00. Fixed fictional service day.
+0 6 * * * cd /opt/mowday && node route.mjs report demo.db 2026-06-20 >> summaries.log 2>&1

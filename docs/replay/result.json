@@ -1,0 +1,89 @@
+{
+  "events": [
+    {
+      "event": {
+        "id": "EV-101",
+        "type": "book",
+        "job": "MW-018",
+        "day": "2026-06-19"
+      },
+      "status": 201,
+      "message": "Booked",
+      "friday": [
+        "MW-018"
+      ],
+      "saturday": []
+    },
+    {
+      "event": {
+        "id": "EV-101",
+        "type": "book",
+        "job": "MW-018",
+        "day": "2026-06-19"
+      },
+      "status": 200,
+      "message": "Duplicate ignored",
+      "friday": [
+        "MW-018"
+      ],
+      "saturday": []
+    },
+    {
+      "event": {
+        "id": "EV-102",
+        "type": "move",
+        "job": "MW-018",
+        "day": "2026-06-20"
+      },
+      "status": 200,
+      "message": "Moved for rain",
+      "friday": [],
+      "saturday": [
+        "MW-018"
+      ]
+    },
+    {
+      "event": {
+        "id": "EV-103",
+        "type": "move",
+        "job": "MW-018",
+        "day": "2026-06-31"
+      },
+      "status": 422,
+      "message": "Invalid booking",
+      "friday": [],
+      "saturday": [
+        "MW-018"
+      ]
+    }
+  ],
+  "cron": {
+    "engine": "Croner 9.1.0",
+    "pattern": "* * * * *",
+    "scheduled": "2026-12-22T22:59:00.000Z",
+    "started": "2026-12-22T22:59:00.003Z",
+    "first": {
+      "day": "2026-06-20",
+      "stops": [
+        "MW-018"
+      ],
+      "written": true
+    }
+  },
+  "simulatedMiss": {
+    "retry": {
+      "day": "2026-06-20",
+      "stops": [
+        "MW-018"
+      ],
+      "written": true
+    },
+    "repeat": {
+      "day": "2026-06-20",
+      "stops": [
+        "MW-018"
+      ],
+      "written": false
+    }
+  }
+}

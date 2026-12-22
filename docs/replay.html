@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rain delay and a duplicate booking | Mowday</title><meta name="description" content="Step through a real webhook test and see what the scheduled route summary saved after a retry.">
+<meta property="og:title" content="A rain delay and a duplicate booking | Mowday"><meta property="og:description" content="Step through a real webhook test and see what the scheduled route summary saved after a retry."><meta property="og:image" content="https://porspective.github.io/mowday/replay/cover.png">
+<link rel="icon" href="assets/mowday.svg"><link rel="stylesheet" href="demo.css"></head>
+<body><header><a class="brand" href="https://porspective.github.io/mowday/"><img alt="" src="assets/mowday.svg">Mowday</a>
+<nav aria-label="Mowday demos"><a href="close.html" >Month-end</a><a href="replay.html" aria-current="page">Rain delay</a></nav></header>
+<main><section class="hero"><div class="lead"><span class="tag">Cron &amp; webhooks &nbsp; / &nbsp; Demo 02</span>
+<h1>One yard.<br><em>How many stops?</em></h1>
+<p>A booking arrives twice. Then it rains. Step through the deliveries to see which day the crew actually needs to show up.</p>
+<div class="links"><a class="primary" href="https://github.com/Porspective/mowday/tree/main/demos/route">Inspect the code ↗</a><a href="replay/result.json">View run log</a></div>
+<span class="hint">Recorded local test with fictional data. No messages are sent.</span></div>
+<section class="panel" aria-label="Booking replay"><div class="row"><h3>Lot 118</h3><small>Hedge trim &nbsp; / &nbsp; MW-018</small></div>
+<div class="map"><svg aria-hidden="true" viewBox="0 0 460 157" preserveAspectRatio="none"><path d="M-20 118H112 Q126 118 126 104V66Q126 53 140 53H365" fill="none" stroke="white" stroke-width="11"/><path d="M-20 118H112 Q126 118 126 104V66Q126 53 140 53H365" fill="none" stroke="#286a2a" stroke-width="5" stroke-dasharray="11 5"/><image href="assets/truck.svg" x="31" y="100" width="62" height="36"/><circle cx="365" cy="53" r="10" fill="#1b361e" stroke="#ffcf70" stroke-width="5"/></svg><b>Lot 118</b></div>
+<div class="day"><div id="fri"><b>Fri, June 19</b><span>0 stops</span></div><div id="sat"><b>Sat, June 20</b><span>0 stops</span></div></div>
+<div aria-live="polite"><div class="row"><span id="state">Waiting for a booking</span><span id="step">0 of 6</span></div>
+<p id="story">The route is empty. Send the first booking to put the hedge trim on Friday’s schedule.</p></div>
+<div class="controls"><button type="button" id="reset">Reset</button><button id="next" type="button">Book for Friday →</button></div></section></section>
+<section class="facts"><article><small>01 &nbsp; / &nbsp; Webhook</small><h3>Same ID, same stop</h3><p>The receiver writes the booking and event ID together in SQLite. A retry of EV-101 returns HTTP 200 without adding another job.</p></article>
+<article><small>02 &nbsp; / &nbsp; Cron</small><h3>One scheduled run</h3><p>Croner started the report at 22:59:00.003 UTC on December 22, 2026. The test ran once at the next minute using the fictional Saturday route.</p></article>
+<article><small>03 &nbsp; / &nbsp; Recovery</small><h3>What if it never ran?</h3><p>I removed the saved report to simulate a missed run. The retry rebuilt Saturday’s list. Repeating it left one report with one stop.</p></article></section>
+<section class="more"><details><summary>Watch the short replay</summary><video controls muted playsinline preload="none" src="replay/replay.mp4" aria-label="Silent screen recording of the six steps above"></video></details>
+<details><summary>Inspect the HTTP deliveries and scheduled result</summary><pre id="trace"></pre></details>
+<details><summary>Run the test locally</summary><p>Download and unzip the <a href="replay/source.zip" download>source files</a>. In that folder with Node 24 or newer, run the commands below. The last test waits until the next minute, runs once and exits. The sample daily crontab stays uninstalled.</p><pre>npm ci --ignore-scripts
+node test.mjs
+node test.mjs --schedule</pre></details>
+<div class="links"><a href="close.html">Follow MW-018 into the June workbook →</a></div></section></main>
+<footer><span>Porter Robertson &nbsp; / &nbsp; Fictional Mowday records</span><a href="https://porspective.github.io/Porspective/">More projects ↗</a></footer>
+<script>const run={"events":[{"event":{"id":"EV-101","type":"book","job":"MW-018","day":"2026-06-19"},"status":201,"message":"Booked","friday":["MW-018"],"saturday":[]},{"event":{"id":"EV-101","type":"book","job":"MW-018","day":"2026-06-19"},"status":200,"message":"Duplicate ignored","friday":["MW-018"],"saturday":[]},{"event":{"id":"EV-102","type":"move","job":"MW-018","day":"2026-06-20"},"status":200,"message":"Moved for rain","friday":[],"saturday":["MW-018"]},{"event":{"id":"EV-103","type":"move","job":"MW-018","day":"2026-06-31"},"status":422,"message":"Invalid booking","friday":[],"saturday":["MW-018"]}],"cron":{"engine":"Croner 9.1.0","pattern":"* * * * *","scheduled":"2026-12-22T22:59:00.000Z","started":"2026-12-22T22:59:00.003Z","first":{"day":"2026-06-20","stops":["MW-018"],"written":true}},"simulatedMiss":{"retry":{"day":"2026-06-20","stops":["MW-018"],"written":true},"repeat":{"day":"2026-06-20","stops":["MW-018"],"written":false}}}, get=id=>document.getElementById(id)
+get('trace').textContent=JSON.stringify(run,null,2)
+const stories=[get('story').textContent,'EV-101 adds MW-018 to Friday. The receiver saves the job and its event ID together.','The exact same EV-101 arrived again. The crew still has just one Friday visit.','EV-102 moves the hedge trim to Saturday. Friday is empty again.','EV-103 asked for June 31. The receiver rejected the date and kept Saturday’s stop.','The scheduled process read Saturday’s route from disk and saved a report with one job.','I removed the report and retried it twice. The first retry rebuilt it. The second left it alone.']
+const actions=[get('next').textContent,'Send duplicate →','Move for rain →','Send bad date →','Show cron run →','Retry missed run →','Play again ↻']
+let i=0
+function show(n){
+ i=n
+ const r=run.events[Math.min(3,n-1)]
+ const stops=n===5?run.cron.first.stops:n===6?run.simulatedMiss.repeat.stops:r?.saturday
+ for(const [id,list] of [['fri',r?.friday],['sat',stops]]){
+  const b=get(id); b.classList.toggle('picked',!!list?.length)
+  b.querySelector('span').textContent=list?.length?list.length+' stop · '+list[0]:'0 stops'
+ }
+ get('state').textContent=n===0?'Waiting for a booking':n===5?'Route saved':n===6?'One report, one stop':r.message+' · '+r.status
+ get('step').textContent=n+' of 6'
+ get('story').textContent=stories[n]
+ get('next').textContent=actions[n]
+}
+get('reset').onclick=()=>show(0)
+get('next').onclick=()=>show((i+1)%7)</script></body></html>
