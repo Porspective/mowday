@@ -1,6 +1,6 @@
 # Mowday
 
-Scheduling and texting software for solo and small-crew lawn operators. A new customer texts the business number and Mowday gets them onto the schedule; every customer's recurring schedule, route order, and property notes live in one place; when rain hits, one button pushes the remaining stops out and rebuilds the route. Built to take the evening admin — the texting back, the rescheduling, the sticky notes — off the owner's plate.
+I’m [Porter Robertson](https://porspective.github.io/Porspective/), founder of [Crimson Web](https://crimson-web.com/). I built Mowday for the lawn service I used to run. I’m developing a smart calendar that combines text bookings, recurring visits, property notes and the order of stops on a route. [Watch the booking replay](https://porspective.github.io/mowday/replay.html) or [test the sample Excel close](https://porspective.github.io/mowday/close.html).
 
 **Live site:** https://porspective.github.io/mowday/
 
